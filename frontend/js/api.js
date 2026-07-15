@@ -1,7 +1,7 @@
 // Small fetch wrapper. Base URL is empty because the frontend is served
 // by the same Express app as the API (see backend/server.js). If you split
 // the frontend onto a different host/port, set window.API_BASE accordingly.
-const API_BASE = window.API_BASE || '';
+const API_BASE = "https://task-management-application-ru3k.onrender.com";
 
 const Api = {
   token: localStorage.getItem('taskflow_token') || null,
