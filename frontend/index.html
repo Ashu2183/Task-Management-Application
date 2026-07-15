@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Plan clearly. Finish confidently.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ============ AUTH ============ -->
+  <main id="auth-screen" class="auth-screen">
+    <div class="auth-glow auth-glow--one" aria-hidden="true"></div>
+    <div class="auth-glow auth-glow--two" aria-hidden="true"></div>
+
+    <section class="auth-card" aria-label="TaskFlow account access">
+      <aside class="auth-showcase">
+        <div class="brand-lockup brand-lockup--light">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 3.75h8.7A2.55 2.55 0 0 1 18.25 6.3v11.4a2.55 2.55 0 0 1-2.55 2.55H7A2.55 2.55 0 0 1 4.45 17.7V6.3A2.55 2.55 0 0 1 7 3.75Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h6.7M8 12h6.7M8 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span>TaskFlow</span>
+        </div>
+
+        <div class="showcase-copy">
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <h1>Move work forward,<br><em>every day.</em></h1>
+          <p>Organize your tasks, focus on what matters, and see your progress at a glance.</p>
+        </div>
+
+        <div class="showcase-preview" aria-hidden="true">
+          <div class="preview-top"><span></span><span></span><span></span></div>
+          <div class="preview-task preview-task--done"><i>✓</i><span>Launch project page</span><b>Done</b></div>
+          <div class="preview-task"><i></i><span>Review weekly priorities</span><b>Today</b></div>
+          <div class="preview-task"><i></i><span>Share project update</span><b>Fri</b></div>
+        </div>
+      </aside>
+
+      <section class="auth-panel">
+        <div class="mobile-brand brand-lockup">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 3.75h8.7A2.55 2.55 0 0 1 18.25 6.3v11.4a2.55 2.55 0 0 1-2.55 2.55H7A2.55 2.55 0 0 1 4.45 17.7V6.3A2.55 2.55 0 0 1 7 3.75Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h6.7M8 12h6.7M8 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span>TaskFlow</span>
+        </div>
+
+        <div id="auth-heading" class="auth-heading">
+          <p class="eyebrow">WELCOME</p>
+          <h2>Plan your best day.</h2>
+          <p>Log in to manage everything in one place.</p>
+        </div>
+
+        <div id="auth-tabs" class="form-tabs" role="tablist" aria-label="Account options">
+          <button class="form-tab is-active" data-tab="login" role="tab" type="button">Log in</button>
+          <button class="form-tab" data-tab="register" role="tab" type="button">Create account</button>
+        </div>
+
+        <p id="auth-error" class="auth-error" role="alert" hidden></p>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <label class="field">
+            <span>Email address</span>
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="current-password" placeholder="Enter your password" required minlength="6" />
+          </label>
+          <button type="button" id="forgot-password-btn" class="link-btn link-btn--right">Forgot password?</button>
+          <button type="submit" class="btn btn--primary btn--block">Log in <span aria-hidden="true">→</span></button>
+          <p class="form-hint">New to TaskFlow? <button type="button" class="link-btn" data-tab="register">Create your account</button></p>
+        </form>
+
+        <form id="register-form" class="auth-form" novalidate hidden>
+          <label class="field">
+            <span>Full name</span>
+            <input type="text" name="name" autocomplete="name" placeholder="Your name" required />
+          </label>
+          <label class="field">
+            <span>Email address</span>
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+          <label class="field">
+            <span>Mobile number</span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="e.g. 9876543210" required />
+          </label>
+          <label class="field">
+            <span>Create password</span>
+            <input type="password" name="password" autocomplete="new-password" placeholder="At least 6 characters" required minlength="6" />
+          </label>
+          <button type="submit" class="btn btn--primary btn--block">Create account <span aria-hidden="true">→</span></button>
+          <p class="form-hint">Already have an account? <button type="button" class="link-btn" data-tab="login">Log in</button></p>
+        </form>
+
+        <form id="forgot-form" class="auth-form" novalidate hidden>
+          <label class="field">
+            <span>Email address</span>
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+          <label class="field">
+            <span>Registered mobile number</span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="e.g. 9876543210" required />
+          </label>
+          <button type="submit" class="btn btn--primary btn--block">Verify details <span aria-hidden="true">→</span></button>
+          <p class="form-hint"><button type="button" class="link-btn" data-auth-view="login">Back to log in</button></p>
+        </form>
+
+        <form id="reset-form" class="auth-form" novalidate hidden>
+          <label class="field">
+            <span>New password</span>
+            <input type="password" name="password" autocomplete="new-password" placeholder="At least 6 characters" required minlength="6" />
+          </label>
+          <label class="field">
+            <span>Confirm new password</span>
+            <input type="password" name="confirmPassword" autocomplete="new-password" placeholder="Enter it again" required minlength="6" />
+          </label>
+          <button type="submit" class="btn btn--primary btn--block">Change password <span aria-hidden="true">→</span></button>
+          <p class="form-hint"><button type="button" class="link-btn" data-auth-view="login">Back to log in</button></p>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <!-- ============ APP / DASHBOARD ============ -->
+  <main id="app-screen" class="app-screen" hidden>
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M7 3.75h8.7A2.55 2.55 0 0 1 18.25 6.3v11.4a2.55 2.55 0 0 1-2.55 2.55H7A2.55 2.55 0 0 1 4.45 17.7V6.3A2.55 2.55 0 0 1 7 3.75Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h6.7M8 12h6.7M8 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span>TaskFlow</span>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="connection-dot" class="connection-dot" title="Connecting"></span>
+        <button id="new-task-btn" class="btn btn--primary btn--new">+ Add task</button>
+        <div class="user-summary" title="Your signed-in account">
+          <span id="user-initials" class="user-avatar">--</span>
+          <span id="user-name">Your account</span>
+        </div>
+        <button id="logout-btn" class="btn btn--ghost btn--logout" type="button">Log out</button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <div class="dashboard-intro">
+        <div>
+          <p class="eyebrow">YOUR TASKS</p>
+          <h1>Good to see you, <span id="dashboard-name">there</span>.</h1>
+          <p>Pick one priority and keep the momentum going.</p>
+        </div>
+        <div class="today-card"><span>Today</span><strong id="today-date"></strong></div>
+      </div>
+
+      <div class="overview-grid" aria-label="Task overview">
+        <article class="overview-card"><span class="overview-icon overview-icon--purple">≡</span><div><span>Total tasks</span><strong id="stat-total">0</strong></div></article>
+        <article class="overview-card"><span class="overview-icon overview-icon--amber">↗</span><div><span>In progress</span><strong id="stat-progress">0</strong></div></article>
+        <article class="overview-card"><span class="overview-icon overview-icon--green">✓</span><div><span>Completed</span><strong id="stat-done">0</strong></div></article>
+      </div>
+
+      <div class="workspace-toolbar">
+        <label class="search-field">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="search-input" placeholder="Search tasks" aria-label="Search tasks" />
+        </label>
+        <div class="chip-group" id="priority-filter" aria-label="Filter tasks by priority">
+          <button class="chip is-active" data-priority="">All tasks</button>
+          <button class="chip" data-priority="high">High priority</button>
+          <button class="chip" data-priority="medium">Medium</button>
+          <button class="chip" data-priority="low">Low</button>
+        </div>
+      </div>
+
+      <section class="board" id="board" aria-label="Task board">
+        <section class="column column--todo" data-status="todo">
+          <header class="column-header"><div><span class="column-dot"></span><h2>To do</h2></div><span class="column-count" id="count-todo">0</span></header>
+          <div class="column-body" id="col-todo"></div>
+        </section>
+        <section class="column column--progress" data-status="in_progress">
+          <header class="column-header"><div><span class="column-dot"></span><h2>In progress</h2></div><span class="column-count" id="count-in_progress">0</span></header>
+          <div class="column-body" id="col-in_progress"></div>
+        </section>
+        <section class="column column--done" data-status="done">
+          <header class="column-header"><div><span class="column-dot"></span><h2>Completed</h2></div><span class="column-count" id="count-done">0</span></header>
+          <div class="column-body" id="col-done"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <!-- ============ TASK MODAL ============ -->
+  <div id="task-modal" class="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-header">
+        <div><p class="eyebrow">TASK DETAILS</p><h3 id="modal-title">Add a task</h3></div>
+        <button id="modal-close" class="icon-btn" aria-label="Close task form" type="button">×</button>
+      </header>
+      <form id="task-form" class="modal-form">
+        <input type="hidden" name="id" />
+        <label class="field"><span>Task title</span><input type="text" name="title" placeholder="What needs to be done?" required maxlength="120" /></label>
+        <label class="field"><span>Notes <small>(optional)</small></span><textarea name="description" rows="3" maxlength="500" placeholder="Add helpful details"></textarea></label>
+        <div class="field-row">
+          <label class="field"><span>Status</span><select name="status"><option value="todo">To do</option><option value="in_progress">In progress</option><option value="done">Completed</option></select></label>
+          <label class="field"><span>Priority</span><select name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
+        </div>
+        <label class="field"><span>Due date <small>(optional)</small></span><input type="date" name="due_date" /></label>
+        <footer class="modal-footer">
+          <button type="button" id="delete-task-btn" class="btn btn--danger" hidden>Delete task</button>
+          <div class="modal-footer-right"><button type="button" class="btn btn--ghost" id="modal-cancel">Cancel</button><button type="submit" class="btn btn--primary">Save task</button></div>
+        </footer>
+      </form>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/socket.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

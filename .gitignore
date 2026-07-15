@@ -1,0 +1,7 @@
+node_modules/
+.env
+backend/db/taskflow.db
+backend/db/taskflow.db-shm
+backend/db/taskflow.db-wal
+*.log
+.DS_Store
